@@ -15,3 +15,6 @@ __pycache__/
 *.pyc
 .vscode/
 .idea/
+
+# Sliced print files (PrusaSlicer output, specific to one printer/settings)
+*.bgcode
