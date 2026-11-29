@@ -23,6 +23,7 @@ maintained here, each on its own hardware and each built from its own top-level 
 - [docs/uc3-flow-proportional.md](docs/uc3-flow-proportional.md) - UC3 behaviour, the PDO 226 evidence, settings
 - [docs/uc2-humidity-boost.md](docs/uc2-humidity-boost.md) - UC2 behaviour, the evidence behind it, safeguards, known limits
 - [docs/hardware-and-pitfalls.md](docs/hardware-and-pitfalls.md) - wiring, pins, boards, and the mistakes already made (read before debugging hardware)
+- [docs/din-rail-mount.md](docs/din-rail-mount.md) - 3D-printed DIN-rail plate for the DAC2, Mini CAN and AtomS3R stack (STL + generator in `mounts/`)
 - [docs/q-protocol-notes.md](docs/q-protocol-notes.md) - CAN/PDO findings reverse-engineered from live captures
 
 ## Repository layout
@@ -36,6 +37,7 @@ display_atoms3_*.yml, display_atoms3r_*.yml                         screen drive
 documentation_local.yml                                             adds the "Documentation" entry on every device
 components/zehnder_comfoair_q/                                      our modified copy of the upstream CAN component
 components/gp8413/                                                  DAC driver (DFRobot GP8413, 15-bit, I2C 0x59)
+mounts/                                                             printable DIN-rail carrier (STL + parametric generator)
 tools/record_states.py                                              passive CSV recorder of a device's entities
 upstream/                                                           git submodule: yoziru/esphome-zehnder-comfoair, pinned
 fonts/                                                              DejaVu Sans Mono (screen text)
