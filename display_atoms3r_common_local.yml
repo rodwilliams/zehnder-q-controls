@@ -75,7 +75,10 @@ script:
 
 esphome:
   on_boot:
-    - priority: -50
+    # Priority 500 = right after the I2C bus and the stored settings are ready, BEFORE WiFi. At -50 this waited for WiFi
+    # to finish starting: with no network in range (the normal case on site) the backlight came on ~6.8 s after power-up
+    # and the 6 s QR splash had already finished.
+    - priority: 500
       then:
         - script.execute: lcd_backlight_init
 

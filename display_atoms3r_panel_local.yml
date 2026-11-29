@@ -11,7 +11,7 @@
 #           Verified on a real unit 2026-11-29 (UC3).
 #
 # atoms3r_flip: true turns the picture 180 degrees (board mounted upside down); each panel/orientation pair has its
-# own offsets below. Verified on a real unit: st7735 and st7735 + flip (2026-11-29). gc9107 + flip: not yet tested.
+# own offsets below. Verified on real units (2026-11-29): st7735, st7735 + flip, gc9107 + flip.
 #
 # Which one a board has: if the screen is white-backed, rotated 180 degrees and does not fill the display with
 # gc9107, the board is st7735. Build a new-style board with:   esphome run <file>.yaml -s atoms3r_panel st7735

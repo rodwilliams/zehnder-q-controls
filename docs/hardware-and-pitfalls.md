@@ -55,8 +55,8 @@ puts the wrong panel setting back. M5Stack's boards of both types can be told ap
 **Upside-down mounting:** `atoms3r_flip: true` (a substitution, set in `FreeCoolingDampers.yaml` and
 `FlowProportionalDampers.yaml` because the board sits upside down on the DIN-rail carrier) rotates the picture 180
 degrees for either panel type. The panel offsets differ between the two orientations (ESPHome does not mirror them),
-which is why the panel file has a separate set of values for each of the four combinations. ST7735S with the flip
-is verified on a real unit (2026-11-29); GC9107 with the flip is derived from the same rule but not yet tested.
+which is why the panel file has a separate set of values for each of the four combinations. Both panel types with the flip
+are verified on real units (2026-11-29): ST7735S on 7c:e8:b1:e4:70:44, GC9107 on 98:88:e0:0f:23:b8.
 
 Verified on the actual units: GC9107 on the plain AtomS3 (2026-10-31) and the AtomS3R (2026-10-28); **ST7735S on an
 AtomS3R (MAC 7c:e8:b1:e4:70:44) on 2026-11-29**: black background, upright, fills the display. For ST7735S ESPHome's
@@ -137,6 +137,11 @@ A USB power bank was observed to give a reboot loop and poor WiFi; use a proper 
    reads about 1.55-1.6 V) or against a second meter. The bench test `dac_sweep_test.yaml` steps both channels
    through 0 / 2.5 / 5 / 7.5 / 10 V, 4 s each, with the commanded voltage on the AtomS3R screen, for exactly
    this kind of check. It replaces the UC1 firmware on the board it is flashed to.
+9. **The start-up QR splash never showed when there was no WiFi.** The backlight was started from an `on_boot` hook at
+   priority -50, which ESPHome holds back until WiFi has finished starting. With no network in range (the normal case
+   on site) the screen only lit about 6.8 s after power-up, after the 6 s splash. It now starts at priority 500
+   (about 0.6 s). If a splash or boot message is ever missed, **time the boot from the serial log**
+   (`LP5562 (0x30) enable write` is the moment the screen lights) before blaming the drawing code.
 
 ## Not yet checked on site (UC1)
 
