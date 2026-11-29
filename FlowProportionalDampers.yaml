@@ -16,6 +16,7 @@ substitutions:
   ota_password: !secret ota_password
   api_encryption_key: !secret api_encryption_key
   flash_size: 4MB
+  atoms3r_flip: true   # board is mounted upside down on the DIN-rail carrier: rotate the picture 180 degrees
   # DAC on the Atomic ToUnit Base's pins (the base routes only GPIO5-8 of the S3R's bottom pins; see
   # docs/hardware-and-pitfalls.md). The DAC's data/clock leads go to GPIO5/GPIO6; if a live I2C scan finds nothing,
   # swap these two values (the SDA/SCL colour order of the base is not settled by its documents).

@@ -52,6 +52,12 @@ looks wrong; it does not harm the board. Remember the setting when updating a bo
 puts the wrong panel setting back. M5Stack's boards of both types can be told apart by the date they were made
 (after about 2026-05-14 = ST7735S), but that is not certain: go by what the screen shows.
 
+**Upside-down mounting:** `atoms3r_flip: true` (a substitution, set in `FreeCoolingDampers.yaml` and
+`FlowProportionalDampers.yaml` because the board sits upside down on the DIN-rail carrier) rotates the picture 180
+degrees for either panel type. The panel offsets differ between the two orientations (ESPHome does not mirror them),
+which is why the panel file has a separate set of values for each of the four combinations. ST7735S with the flip
+is verified on a real unit (2026-11-29); GC9107 with the flip is derived from the same rule but not yet tested.
+
 Verified on the actual units: GC9107 on the plain AtomS3 (2026-10-31) and the AtomS3R (2026-10-28); **ST7735S on an
 AtomS3R (MAC 7c:e8:b1:e4:70:44) on 2026-11-29**: black background, upright, fills the display. For ST7735S ESPHome's
 generic init sequence is used, with M5GFX's geometry (128x128 window in 132x132 RAM, inverted colours, rotated 180;

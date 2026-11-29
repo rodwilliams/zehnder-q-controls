@@ -16,6 +16,7 @@ substitutions:
   ota_password: !secret ota_password
   api_encryption_key: !secret api_encryption_key
   flash_size: 4MB
+  atoms3r_flip: true   # board is mounted upside down on the DIN-rail carrier: rotate the picture 180 degrees
 
 esphome:
   # Overrides the upstream project name set in base_local.yml; shown in the web page and the API.
