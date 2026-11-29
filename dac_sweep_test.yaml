@@ -1,9 +1,9 @@
-# BENCH TEST (AtomS3R, GP8413 on the bottom pins): steps both DAC channels through
-# 0 V, 2.5 V, 5 V, 7.5 V, 10 V, 4 seconds on each, then repeats forever. No CAN, no Q needed.
+# BENCH TEST (AtomS3R, GP8413 via the ToUnit Base): steps both DAC channels from 0 V to 10 V in 1 V steps
+# (11 steps, 4 seconds each, 44 s per loop), then repeats forever. No CAN, no Q needed.
 # The screen shows the COMMANDED voltage and step so a meter reading can be matched to it.
 # Purpose: compare DAC modules / supplies (a module read 11.25 V instead of 10 V at full scale).
 # Replaces the UC1 firmware on the board it is flashed to - flash FreeCoolingDampers.yaml back afterwards.
-# Commanded value is volts/10 of the DAC's configured 10 V range: 2.5 V = 25 % of full scale, etc.
+# Commanded value is volts/10 of the DAC's configured 10 V range: 1 V = 10 % of full scale, etc.
 substitutions:
   wifi_ssid: !secret wifi_ssid
   wifi_password: !secret wifi_password
@@ -30,7 +30,7 @@ esphome:
   friendly_name: DAC Sweep Test
   project:
     name: rodwilliams.dac-sweep-test
-    version: "2026.11.01"
+    version: "2026.11.29"
   on_boot:
     - priority: -100
       then:
@@ -67,7 +67,7 @@ font:
     size: 34
 
 globals:
-  - id: sweep_idx # 0..4 = step currently output
+  - id: sweep_idx # 0..10 = step currently output
     type: int
     initial_value: "-1"
   - id: sweep_t0 # millis() when that step started
@@ -86,8 +86,8 @@ interval:
   - interval: 4s
     then:
       - lambda: |-
-          static const float volts[5] = {0.0f, 2.5f, 5.0f, 7.5f, 10.0f};
-          int i = (id(sweep_idx) + 1) % 5;
+          static const float volts[11] = {0.0f, 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f};
+          int i = (id(sweep_idx) + 1) % 11;
           if (i == 0 && id(sweep_idx) >= 0) id(sweep_loops)++;
           id(sweep_idx) = i;
           id(sweep_t0) = millis();
@@ -95,7 +95,7 @@ interval:
           id(dac_channel_0).set_level(level);
           id(dac_channel_1).set_level(level);
           char t[24];
-          snprintf(t, sizeof(t), "%.1f V (step %d/5)", volts[i], i + 1);
+          snprintf(t, sizeof(t), "%.1f V (step %d/11)", volts[i], i + 1);
           id(sweep_text).publish_state(t);
           ESP_LOGI("sweep", "commanded %.1f V on both channels (level %.3f), loop %d", volts[i], level, id(sweep_loops) + 1);
 
@@ -112,10 +112,10 @@ display:
         it.print(w / 2, 64, id(font_m), GREY, TextAlign::CENTER, "starting...");
         return;
       }
-      static const float volts[5] = {0.0f, 2.5f, 5.0f, 7.5f, 10.0f};
+      static const float volts[11] = {0.0f, 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f};
       it.print(w / 2, 24, id(font_s), GREY, TextAlign::TOP_CENTER, "commanded");
       it.printf(w / 2, 62, id(font_xl), AMBER, TextAlign::CENTER, "%.1fV", volts[i]);
-      it.printf(w / 2, 94, id(font_m), WHITE, TextAlign::CENTER, "step %d of 5", i + 1);
+      it.printf(w / 2, 94, id(font_m), WHITE, TextAlign::CENTER, "step %d of 11", i + 1);
       // time left in this 4 s step
       const float frac = fmin(1.0f, (millis() - id(sweep_t0)) / 4000.0f);
       it.rectangle(8, 108, w - 16, 8, GREY);

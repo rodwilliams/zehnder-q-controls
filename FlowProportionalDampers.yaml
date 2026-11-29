@@ -27,7 +27,7 @@ esphome:
   # Overrides the upstream project name set in base_local.yml; shown in the web page and the API.
   project:
     name: rodwilliams.zehnder-q-flowdampers
-    version: "2026.11.02"
+    version: "2026.11.29"
 
 packages:
   documentation: !include documentation_local.yml

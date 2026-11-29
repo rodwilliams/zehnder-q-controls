@@ -35,6 +35,8 @@ Read `README.md` first, then `docs/`. This file holds the working rules that are
 - Ask before flashing, pushing, or changing anything outward-facing. Pushes publish to a public repository.
 - Prefer one batched shell command over many small ones; give plain-language status, especially during long steps
   (a full 8 MB flash read shows no progress when piped).
+- **Bump `project: version:`** (a date, `YYYY.MM.DD`) in the top-level YAML whenever you change the firmware of that
+  project: the QR page on the status screen prints it, and a stale number makes a flashed board look like an old build.
 - Do not `pkill -f` a pattern that also appears in your own command line.
 - Commits use the repo-local noreply identity; do not set a global git identity.
 - Before any UC1 site visit, raise the two damper checks listed in `docs/hardware-and-pitfalls.md`

@@ -1,14 +1,16 @@
 # GP8413 2-channel 15-bit I2C-to-0-10V DAC, wired separately from the CAN Grove port
 # (GPIO1/GPIO2 are already used by the CAN transceiver).
 # The I2C pins are the substitutions dac_sda_pin / dac_scl_pin; a top-level project file overrides them.
-# Default (UC1, soldered pins on the S3R's 4-pin bottom bank): SDA=GPIO38, SCL=GPIO39 - confirmed by live bus
-# scan 2026-08-08. For the Atomic ToUnit Base (docs/hardware-and-pitfalls.md) use two of GPIO5-8, e.g. 5 and 6. M5Stack's own docs
-# label these "SYS_SCL"/"SYS_SDA" in the opposite order, which sent this in circles for a while.
+# Default: SDA=GPIO5, SCL=GPIO6 - every S3R that uses the DAC2 plugs into the Atomic ToUnit Base, which routes only
+# GPIO5-8, with its DIP switches 5 and 2 on (docs/hardware-and-pitfalls.md). EARLIER boards with the DAC soldered to
+# the S3R's 4-pin bottom bank (SDA=GPIO38, SCL=GPIO39, confirmed by live scan 2026-08-08) need these two overridden
+# in the top-level file's substitutions. M5Stack's own docs label these "SYS_SCL"/"SYS_SDA" in the opposite order,
+# which sent this in circles for a while.
 # The bus has an id because the AtomS3R's LCD backlight chip lives on a second I2C bus
 # (display_atoms3r_*_local.yml); with two buses every device must name its bus.
 substitutions:
-  dac_sda_pin: GPIO38
-  dac_scl_pin: GPIO39
+  dac_sda_pin: GPIO5
+  dac_scl_pin: GPIO6
 
 i2c:
   - id: bus_dac

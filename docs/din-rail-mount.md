@@ -68,7 +68,7 @@ The script prints whether each mesh is watertight and how much unsupported overh
 
 ## Remaining checks
 
-- The ToUnit Base's DIP switches (expected: switch 5 and switch 2 on, for SDA = GPIO5 and SCL = GPIO6) are
-  unconfirmed on the real base; see the [hardware doc](hardware-and-pitfalls.md#atomic-tounit-base-m5stack-a161---replacing-the-soldered-dac-pins).
+- The ToUnit Base's DIP switches (switches 5 and 2 on, SDA = GPIO5 and SCL = GPIO6) are
+  verified on a real base; see the [hardware doc](hardware-and-pitfalls.md#atomic-tounit-base-m5stack-a161---replacing-the-soldered-dac-pins).
 - Mains and extra-low-voltage parts are in **separate boxes** (see the site notes): this plate belongs in the
   control box, which carries ELV only.

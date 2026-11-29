@@ -33,7 +33,7 @@ Both are ESP32-S3 with 8 MB flash, so the USB name does not tell you. Run:
 | Screen SPI | MOSI 21, SCLK 17, DC 33, CS 15, RST 34 | MOSI 21, SCLK 15, DC 42, CS 14, RST 48 |
 | Screen backlight | plain PWM, **GPIO16** | LP5562 LED driver at I2C 0x30, **SDA 45 / SCL 0** (use 50 kHz) |
 | Screen panel | GC9107, 128x128 window at row offset 32 | GC9107 (older units) or ST7735S (built after ~May 2026): choose with `atoms3r_panel` |
-| DAC I2C (bottom pin header "G39 / G38 / 5V / G") | SDA 38, SCL 39 | SDA **38**, SCL **39** (UC3: GPIO5 / GPIO6, for the ToUnit Base) |
+| DAC I2C | (not used) | SDA **5**, SCL **6**, via the Atomic ToUnit Base (DIP switches 5 and 2 on) (default in `dac_local.yml`; boards with the DAC soldered to the bottom pins G38/G39 override `dac_sda_pin` / `dac_scl_pin`) |
 
 Screen pins and panel details come from M5Stack's own library (`M5GFX`, `board_M5AtomS3` and
 `board_M5AtomS3R`), not from web summaries. M5GFX detects the panel controller at boot by reading its
@@ -69,7 +69,7 @@ ST7735S variant (`display_atoms3_st7735_local.yml`), still untested.
 **CAN:** Mini CAN Unit to the Q's CAN port. Wire colours used here: red = 12 V (to HV), black = GND,
 white = CAN_L, **yellow = CAN_H**. The unit has a **fixed 120 ohm terminator** (no jumper).
 
-**DAC (UC1):** Grove cable from the Atom's bottom pins (G38 = SDA, G39 = SCL, 5 V, G) to the GP8413.
+**DAC (UC1, UC3):** Grove cable from the Atomic ToUnit Base (SDA = GPIO5, SCL = GPIO6, 5 V, G; DIP switches 5 and 2 on; see the base section below) to the GP8413. Older boards had the cable soldered to the bottom pins (G38 = SDA, G39 = SCL): build those with `dac_sda_pin: GPIO38` / `dac_scl_pin: GPIO39` in the top-level file's substitutions.
 Channel 0 is the damper output.
 **FTCU side:** DAC output to the FTCU **AIN**, DAC GND to the FTCU **system neutral**. On the FTCU
 cables used here: **grey = GND, pink = AIN** - swapping them presents -x V and the input silently
@@ -89,14 +89,17 @@ M5Stack's schematic (2025-08-28, image on the product page) on 2026-11-02:
   signal wire, 5-8 connect the same four to the other). **GPIO38 and GPIO39 - where the soldered DAC cable goes
   today - are not connected** on the base (they carry no-connect marks). 5 V and GND reach the plug. Enable
   **each GPIO in only one group.** Our DAC cable has **yellow = SDA, white = SCL** (it was wired G38 = yellow,
-  G39 = white). M5Stack's text says the base's plug has yellow = IO1, white = IO2, so for SDA = G5 and SCL = G6
-  the expected setting is **switch 5 on** (G5 into the IO1 group) and **switch 2 on** (G6 into the IO2 group), all
-  others off - to be confirmed on the real plug with the I2C scan.
-- So the firmware's DAC pins must move to two of G5-G8: `dac_sda_pin` / `dac_scl_pin` (defaults G38/G39 in
-  `dac_local.yml`; `FlowProportionalDampers.yaml` sets **G5 = SDA, G6 = SCL**).
-- **Unsettled:** which plug wire is IO1 and which is IO2. M5Stack's text says yellow = IO1, white = IO2, but the
-  schematic's connector pin order suggests the opposite. Settle it with a **live I2C scan** (expect 0x59 for the
-  DAC); if nothing is found, swap the two substitution values (or the two DIP switches).
+  G39 = white). **Verified on a real base (2026-11-29): with DIP switches 5 and 2 on, the DAC (yellow = SDA, white =
+  SCL) answers with SDA = GPIO5 and SCL = GPIO6** (no "Error writing to GP8413" in a full boot). Switches 5-8 feed the
+  yellow/IO1 (SDA) wire and 1-4 the white/IO2 (SCL) wire, all other switches off. The opposite arrangement also works
+  electrically: switches 1 and 6 give SDA = GPIO6, SCL = GPIO5 (tried first by mistake from an older example in these
+  notes), but then the two pin values in the firmware must be swapped. Use 5 and 2 so the base matches the defaults.
+- So the firmware's DAC pins must move to two of G5-G8: `dac_sda_pin` / `dac_scl_pin`. **The default in
+  `dac_local.yml` is now G5 = SDA, G6 = SCL** (changed 2026-11-29: every S3R that uses the DAC2 will use the base, switches 5 and 2 on), so UC1, UC3 and the
+  sweep test all use them. The paused development project `ZehnderQAdaptor.yaml` inherits the same change.
+- **Output verified through the base (2026-11-29):** the sweep test (0-10 V in 1 V steps, `dac_sweep_test.yaml`) matched the commanded
+  voltage on the trusted meter at every step, with the S3R/base/DAC2 stack on the DIN-rail carrier.
+- **Settled** by the 2026-11-29 test above. If a base ever shows "code 2" errors (the DAC not answering), check the two DIP switches first, then swap the two pin values.
 - **Verified with flying leads (2026-11-02):** SDA = GPIO5 (yellow lead), SCL = GPIO6 (white lead): the boot scan
   finds the DAC at 0x59 and UC3 writes to it without errors. The S3R's internal bus (SDA 45 / SCL 0) holds the
   LP5562 backlight chip (0x30) and the IMU (0x68), so G5/G6 are free. **The 5-pin bottom bank is, in order,
@@ -135,7 +138,7 @@ A USB power bank was observed to give a reboot loop and poor WiFi; use a proper 
    0 / 2.5 / 5 / 7.5 / 10 V commanded (within 0.6 %), so the DAC and firmware were correct and the first
    meter was wrong. **Before suspecting the DAC, check the meter against a known source** (a fresh AA cell
    reads about 1.55-1.6 V) or against a second meter. The bench test `dac_sweep_test.yaml` steps both channels
-   through 0 / 2.5 / 5 / 7.5 / 10 V, 4 s each, with the commanded voltage on the AtomS3R screen, for exactly
+   from 0 to 10 V in 1 V steps, 4 s each, with the commanded voltage on the AtomS3R screen, for exactly
    this kind of check. It replaces the UC1 firmware on the board it is flashed to.
 9. **The start-up QR splash never showed when there was no WiFi.** The backlight was started from an `on_boot` hook at
    priority -50, which ESPHome holds back until WiFi has finished starting. With no network in range (the normal case
