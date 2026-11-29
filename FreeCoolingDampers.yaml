@@ -35,7 +35,7 @@ packages:
   # On-site display (AtomS3R, GC9107 panel + LP5562 backlight - proven on the UC2 unit, 2026-10-28).
   # The plain AtomS3 has a different panel/backlight wiring, so this build is for the S3R only.
   display_common: !include display_atoms3r_common_local.yml
-  display_panel: !include display_atoms3r_gc9107_local.yml
+  display_panel: !include display_atoms3r_panel_local.yml
   uc1_screen: !include uc1_status_screen_local.yml
 
 external_components:

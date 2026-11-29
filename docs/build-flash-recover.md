@@ -67,6 +67,11 @@ How the OTA password works:
 Check the board first ([hardware doc](hardware-and-pitfalls.md#which-board-is-this)). Flashing the
 wrong one gives a blank or flashing screen but is otherwise harmless.
 
+**AtomS3R screen type.** Newer AtomS3Rs have a different screen controller. If the screen shows a white background,
+rotated 180 degrees and not filling the display, build with `-s atoms3r_panel st7735` (before the command, e.g.
+`.venv/bin/esphome -s atoms3r_panel st7735 run FlowProportionalDampers.yaml --device /dev/ttyACM0`) and use the same
+setting for later updates of that board ([details](hardware-and-pitfalls.md#pin-maps)).
+
 ## First flash (USB)
 
 A board that has never run this firmware has to be flashed over USB once.

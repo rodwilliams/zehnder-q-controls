@@ -16,7 +16,7 @@ packages:
   device_base: !include upstream/boards/m5stack-atoms3.yml
   dac: !include dac_local.yml
   display_common: !include display_atoms3r_common_local.yml
-  display_panel: !include display_atoms3r_gc9107_local.yml
+  display_panel: !include display_atoms3r_panel_local.yml
 
 external_components:
   - source:

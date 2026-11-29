@@ -38,7 +38,7 @@ packages:
   dac: !include dac_local.yml
   uc3: !include uc3_flow_proportional_output.yml
   display_common: !include display_atoms3r_common_local.yml
-  display_panel: !include display_atoms3r_gc9107_local.yml
+  display_panel: !include display_atoms3r_panel_local.yml
   uc3_screen: !include uc3_status_screen_local.yml
 
 external_components:

@@ -4,8 +4,8 @@
 #   Backlight: NOT a PWM pin - an LP5562-style LED driver at I2C address 0x30 on its own
 #   bus (SDA GPIO45, SCL GPIO0). It must be enabled and given a brightness or the screen stays dark.
 # The panel itself is one of two controllers (M5Stack changed supplier around 2026-05-14):
-# include display_atoms3r_gc9107_local.yml (older units) OR display_atoms3r_st7735_local.yml
-# (newer units) in the top-level config - a wrong choice gives a blank screen with no errors.
+# display_atoms3r_panel_local.yml handles both, chosen by the substitution `atoms3r_panel` (gc9107 = default, older
+# units; st7735 = newer units). A wrong choice gives a wrong-looking screen (white background, rotated, not filling it).
 
 spi:
   - id: spi_lcd

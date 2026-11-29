@@ -32,16 +32,31 @@ Both are ESP32-S3 with 8 MB flash, so the USB name does not tell you. Run:
 | CAN (Mini CAN Unit, top Grove) | TX GPIO2, RX GPIO1 | TX GPIO2, RX GPIO1 |
 | Screen SPI | MOSI 21, SCLK 17, DC 33, CS 15, RST 34 | MOSI 21, SCLK 15, DC 42, CS 14, RST 48 |
 | Screen backlight | plain PWM, **GPIO16** | LP5562 LED driver at I2C 0x30, **SDA 45 / SCL 0** (use 50 kHz) |
-| Screen panel | GC9107, 128x128 window at row offset 32 | GC9107 (older units) or ST7735S (built after ~May 2026) |
+| Screen panel | GC9107, 128x128 window at row offset 32 | GC9107 (older units) or ST7735S (built after ~May 2026): choose with `atoms3r_panel` |
 | DAC I2C (bottom pin header "G39 / G38 / 5V / G") | SDA 38, SCL 39 | SDA **38**, SCL **39** (UC3: GPIO5 / GPIO6, for the ToUnit Base) |
 
 Screen pins and panel details come from M5Stack's own library (`M5GFX`, `board_M5AtomS3` and
 `board_M5AtomS3R`), not from web summaries. M5GFX detects the panel controller at boot by reading its
-ID, which ESPHome cannot do (the screen is write-only). The two AtomS3R panel types need different
-files: `display_atoms3r_gc9107_local.yml` (used) and `display_atoms3r_st7735_local.yml`
-(fallback, **never tested**). If a screen is lit but blank, garbled or colour-inverted, suspect the
-panel type first. The plain AtomS3 GC9107 and the AtomS3R GC9107 variants were verified on the
-actual units on 2026-10-28 (S3R) and 2026-10-31 (S3).
+ID, which ESPHome cannot do (the screen is write-only), so **you choose the panel type per board** with the
+substitution `atoms3r_panel` (`gc9107` is the default, for older units; `st7735` for newer ones), handled by one
+file, `display_atoms3r_panel_local.yml`:
+
+```bash
+.venv/bin/esphome -s atoms3r_panel st7735 run FlowProportionalDampers.yaml --device /dev/ttyACM0
+```
+
+(`-s` goes before `run`; or set `atoms3r_panel: st7735` in the top-level file's `substitutions:`). **Which one
+does a board have?** Build with the default first. If the screen is **white-backed, rotated 180 degrees and the
+picture does not fill the display**, the board has the ST7735S panel: rebuild with `st7735`. A wrong choice only
+looks wrong; it does not harm the board. Remember the setting when updating a board over WiFi: building without it
+puts the wrong panel setting back. M5Stack's boards of both types can be told apart by the date they were made
+(after about 2026-05-14 = ST7735S), but that is not certain: go by what the screen shows.
+
+Verified on the actual units: GC9107 on the plain AtomS3 (2026-10-31) and the AtomS3R (2026-10-28); **ST7735S on an
+AtomS3R (MAC 7c:e8:b1:e4:70:44) on 2026-11-29**: black background, upright, fills the display. For ST7735S ESPHome's
+generic init sequence is used, with M5GFX's geometry (128x128 window in 132x132 RAM, inverted colours, rotated 180;
+the vertical offset is the mirrored value 3, see the comments in the panel file). The plain AtomS3 also has an
+ST7735S variant (`display_atoms3_st7735_local.yml`), still untested.
 
 ## Wiring
 
