@@ -131,6 +131,11 @@ FTCU's AIN (AI1) onto its own core.
 | 5 | AI1, damper A | one FTCU's AI1 via its own core |
 | 6 | AI1, damper B | the other FTCU's AI1 via its own core |
 
+**Terminals 5 and 6 are linked by a jumper in this box**, so both dampers' AI1 inputs share the one DAC
+channel 0 output (the firmware drives channel 0 only; channel 1 stays at 0 V) and always get the same voltage.
+Splitting them later (to drive the dampers separately from channel 1) means removing the jumper and wiring
+channel 1 to one of them, and the firmware would also need to drive channel 1.
+
 Core colours in the cable are not recorded yet. Which terminal (5 or 6) corresponds to which damper is also not
 recorded yet.
 
@@ -141,11 +146,6 @@ recorded yet.
   reference is probably made at the FTCU end by the signal cable's GND wire (grey) to the FTCU's system neutral.
   Not measured: meter AC and DC between the DAC GND and the transformer's 24 V return to confirm they sit at the
   same potential. See the common-reference item in the [hardware doc](hardware-and-pitfalls.md#not-yet-checked-on-site-uc1).
-- **Which DAC output feeds terminals 5 and 6.** The firmware drives **DAC channel 0 only**; channel 1 is held at
-  0 V. Only one DAC signal wire (plus ground) is visible in the earlier photo. If terminals 5 and 6 are not
-  linked on the rail, one damper's AI1 is connected to nothing (or to channel 1 at 0 V) and will not follow the
-  Q. Record how 5 and 6 are fed. If the two dampers should move together, both AI1 cores need the channel 0
-  output.
 - **Transformer load.** The TBD2 010 24 P2 is **10 VA (0.41 A at 24 V)**. Two FTCUs run from it, so add up their
   rated supply consumption (Lindab data, not looked up here) and keep it under that, with margin.
 - This is a one-off build, not a certified assembly. The mains side should be checked by a competent person before
