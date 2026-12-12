@@ -68,6 +68,8 @@ ST7735S variant (`display_atoms3_st7735_local.yml`), still untested.
 
 **CAN:** Mini CAN Unit to the Q's CAN port. Wire colours used here: red = 12 V (to HV), black = GND,
 white = CAN_L, **yellow = CAN_H**. The unit has a **fixed 120 ohm terminator** (no jumper).
+The Zehnder-side cable uses the **same colour convention** (owner's statement), so connect colour to colour:
+red-red, black-black, white-white, yellow-yellow. Check GND/12 V with a meter before connecting.
 
 **DAC (UC1, UC3):** Grove cable from the Atomic ToUnit Base (SDA = GPIO5, SCL = GPIO6, 5 V, G; DIP switches 5 and 2 on; see the base section below) to the GP8413. Older boards had the cable soldered to the bottom pins (G38 = SDA, G39 = SCL): build those with `dac_sda_pin: GPIO38` / `dac_scl_pin: GPIO39` in the top-level file's substitutions.
 Channel 0 is the damper output.
