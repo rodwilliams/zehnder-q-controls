@@ -88,7 +88,7 @@ inside, 84 mm maximum assembly height). The retainer below screws onto one of th
   3.5 mm holes 36.0 mm apart on the centre line; the fuse door is at one of the 27 mm edges, so leave room to open
   it. Mark and drill with `c14_cutout_template.pdf` (print at 100 %, check the 100 mm scale bar) or print
   `c14_drill_guide.stl` and drill the four corners, then join the holes with a file.
-- The **fuse (1 A) is in the live**. Wire colours: **brown = L, blue = N, green/yellow = earth** (to an earth terminal
+- The **fuse (1 A, time-delay) is in the live**. Wire colours: **brown = L, blue = N, green/yellow = earth** (to an earth terminal
   block on the rail).
 - **Wago TopJob S** rail-mount terminals replaced the earlier screw-type rail blocks (owner's description; the
   exact part numbers are not recorded here).
