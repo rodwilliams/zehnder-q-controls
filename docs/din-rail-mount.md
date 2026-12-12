@@ -11,6 +11,9 @@ Files are in [`mounts/`](../mounts/):
 | `din_carrier.stl` | the plate, ready to slice (64 x 69 x 17.5 mm) |
 | `din_carrier.py` | the generator that makes it; every dimension below is a named constant at the top |
 | `preview_front.png`, `preview_section*.png` | pictures of the layout and of the hook cross-section |
+| `c14_cutout_template.pdf` / `.py` | 1:1 A4 paper template for the fused C14 inlet cut-out (see [Enclosure](#enclosure-mains-and-extra-low-voltage-in-one-box)) |
+| `c14_drill_guide.stl` / `.py` | printable guide with a 3.5 mm / 4 mm drill hole at each corner of the cut-out |
+| `mains_wire_retainer.stl` / `.py` | screw-down retainer with two snap clips for the transformer's mains input wires; the STL is in print orientation |
 
 Built and tested in **PETG**: it printed without problems and the units and the rail clip fitted on the first
 complete print.
@@ -70,5 +73,50 @@ The script prints whether each mesh is watertight and how much unsupported overh
 
 - The ToUnit Base's DIP switches (switches 5 and 2 on, SDA = GPIO5 and SCL = GPIO6) are
   verified on a real base; see the [hardware doc](hardware-and-pitfalls.md#atomic-tounit-base-m5stack-a161---replacing-the-soldered-dac-pins).
-- Mains and extra-low-voltage parts are in **separate boxes** (see the site notes): this plate belongs in the
-  control box, which carries ELV only.
+- Mains and extra-low-voltage parts now share **one box** (see below). The earlier plan was two boxes; the combined
+  box replaced it, so this plate sits on the same rail system as the mains parts and the separation has to be kept
+  by layout and barriers.
+
+## Enclosure: mains and extra-low voltage in one box
+
+Everything lives in one **RS PRO 201-0193** ABS enclosure (IP65, 250 x 160 x 90 mm outside, about 225 x 129 mm
+inside, 84 mm maximum assembly height). The retainer below screws onto one of the mounting bosses in the box floor.
+
+**Mains side (primary)**
+
+- **Fused C14 inlet**, Multicomp Pro JR-101-1F, in the box wall. Cut-out **27.0 (+0.3 / -0) x 31.0 mm** with two
+  3.5 mm holes 36.0 mm apart on the centre line; the fuse door is at one of the 27 mm edges, so leave room to open
+  it. Mark and drill with `c14_cutout_template.pdf` (print at 100 %, check the 100 mm scale bar) or print
+  `c14_drill_guide.stl` and drill the four corners, then join the holes with a file.
+- The **fuse is in the live**. Wire colours: **brown = L, blue = N, green/yellow = earth** (to an earth terminal
+  block on the rail).
+- **Wago TopJob S** rail-mount terminals replaced the earlier screw-type rail blocks (owner's description; the
+  exact part numbers are not recorded here).
+- **Transformer: Comatec TBD2 010 24 P2** on a 35 mm rail (two modules wide): mains in, 24 V out, Class II
+  (double insulated, **no earth connection on it**), SELV, IP20. Input terminals (N, L) are at one end and the output
+  at the other, so the primary and secondary wires are at opposite ends. The datasheet asks for at least **8 mm**
+  between primary and secondary wiring.
+- The transformer's mains terminals are shrouded; a screwdriver can still reach the screws (that is how they are
+  tightened). The push-on crimps used on the wires are fully insulated.
+
+**Mains wire retainer.** `mains_wire_retainer.stl` screws onto the floor boss to the left of the transformer (4 mm
+thread-cutting screw, 4.3 mm clearance hole, 8.4 mm counterbore) and holds the transformer's brown and blue input
+wires in two snap clips (2.3 mm wires; 2.6 mm bore, 2.0 mm snap opening, 1.5 mm walls) so they stay against the
+box wall and cannot wander over to the low-voltage section. It is an **extra** restraint: the terminations still
+have to be sound. Print it in PETG for your own box; use a **UL 94 V-0 flame-retardant filament** (check the
+tested wall thickness against the 1.5 mm walls) if the unit is supplied to anyone else. It was printed in PETG
+with the pad on its 12 mm wide side so the clip bores are vertical; the STL is already in that orientation.
+Changing the dimensions: edit the constants at the top of `mains_wire_retainer.py` and run it (needs
+`pip install manifold3d numpy`).
+
+**Extra-low-voltage side (secondary)**: the DIN plate above (DAC2, ToUnit Base + AtomS3R, Mini CAN Unit) and the
+24 V transformer output. The CAN cable and the 0-10 V signal leave the box through glands.
+
+**Open items (not yet confirmed - do not assume)**
+
+- Whether the Lindab FTCU damper controllers are fed from this transformer or from their own 24 V AC supply (the
+  hardware doc currently says "separate"). If they are fed from it, the DAC GND to FTCU system-neutral tie in the
+  hardware doc's common-reference check may become a wire to this transformer's 24 V return; confirm with a meter.
+- The fuse rating and how the CAN and 0-10 V cables leave the box are not recorded here yet.
+- This is a one-off build, not a certified assembly. The mains side should be checked by a competent person before
+  it is energised in service.

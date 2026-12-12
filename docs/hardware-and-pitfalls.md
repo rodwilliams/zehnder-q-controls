@@ -64,6 +64,13 @@ generic init sequence is used, with M5GFX's geometry (128x128 window in 132x132 
 the vertical offset is the mirrored value 3, see the comments in the panel file). The plain AtomS3 also has an
 ST7735S variant (`display_atoms3_st7735_local.yml`), still untested.
 
+## Enclosure
+
+The mains inlet, fuse, 24 V transformer and the extra-low-voltage electronics are in **one** RS PRO 201-0193 box
+(an earlier plan had two). Layout, parts and the mains wire retainer are in the
+[DIN-rail doc](din-rail-mount.md#enclosure-mains-and-extra-low-voltage-in-one-box). Keep the mains and
+low-voltage wiring on opposite ends of the box, with at least 8 mm between them.
+
 ## Wiring
 
 **CAN:** Mini CAN Unit to the Q's CAN port. Wire colours used here: red = 12 V (to HV), black = GND,
@@ -174,7 +181,8 @@ A USB power bank was observed to give a reboot loop and poor WiFi; use a proper 
   4x070 = 2, the factory defaults) the FTCU forces the damper **fully closed** when the input is below
   register 4x511 (default read as 0.8 V); in the 0-10 V range this override does not exist. What happens to a
   truly floating input is **not documented**, which is why it is tested.
-- **Common reference.** The DAC's GND must be connected to the FTCU's signal ground (system neutral) so
+- **Common reference.** (Open question since the combined box: if the FTCUs are fed from the box's 24 V transformer
+  and not their own supply, the reference may be that transformer's 24 V return; confirm.) The DAC's GND must be connected to the FTCU's signal ground (system neutral) so
   the 0-10 V is measured against the right reference; with 24 V AC supplies that share a neutral, confirm
   with a meter that the DAC GND and FTCU neutral are at the same potential before connecting the signal.
 - That the dampers physically move on the damper side (only the output voltages have been metered:
