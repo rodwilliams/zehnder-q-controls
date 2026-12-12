@@ -6,6 +6,7 @@ Needs:  pip install reportlab      Writes lid_labels.pdf next to this script.
   B  mains warning and fuse label (next to the inlet / on the lid)
   C  cable gland tags (CAN to the Q, damper cables)
   D  CAN cable colours (next to the Mini CAN Unit)
+  E  software (UC1 firmware, service WiFi, QR code to the project documentation)
 
 Terminal numbers, wire colours and gland positions are the owner's description of the box (see
 docs/din-rail-mount.md); change the tables below if the wiring changes.
@@ -14,6 +15,11 @@ import os
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 from reportlab.lib import colors
+from reportlab.graphics.barcode import qr
+from reportlab.graphics.shapes import Drawing
+from reportlab.graphics import renderPDF
+
+DOCS_URL = "https://github.com/rodwilliams/zehnder-q-controls"   # same as docs_url in documentation_local.yml
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lid_labels.pdf")
 PAGE_W, PAGE_H = 210 * mm, 297 * mm
@@ -153,6 +159,23 @@ text(DX + DW / 2, DY + DH - 13.5, "while this is on the Q's 12 V", 6, False, "c"
 for k, (col, fn) in enumerate([("red", "12 V (HV)"), ("black", "GND"), ("white", "CAN_L"), ("yellow", "CAN_H")]):
     yy = DY + DH - 19.5 - k * 5.2
     swatch(DX + 8, yy - 0.7, col, 9, 3.6); text(DX + 20, yy, col, 7.5, True); text(DX + 38, yy, fn, 7.5)
+
+# ---------------------------------------------------------------- E: software
+EX, EY, EW, EH = 100, 112, 95, 44
+cutbox(EX, EY, EW, EH); border(EX, EY, EW, EH, 0.6)
+text(EX + 4, EY + EH - 6.5, "SOFTWARE  (UC1)", 9, True)
+for k, (t, b) in enumerate([("Fan level 3 = 10 V to both dampers;", False), ("any other level, or no CAN for 30 s = 0 V.", False),
+                            ("Leave the Q in Auto after any manual test.", True), ("Service WiFi: hold the screen button 2.5 s", False),
+                            ("(on for 15 min).", False)]):
+    text(EX + 4, EY + EH - 12 - k * 3.9, t, 6.8, b)
+text(EX + 4, EY + 9.5, "Firmware: zehnder-q-dampers   v ____________", 7.2, True)
+text(EX + 4, EY + 4.2, "Flashed: ____ / ____ / ________   by ________", 7.2)
+QS = 24 * mm
+d = Drawing(QS, QS); widget = qr.QrCodeWidget(DOCS_URL); b = widget.getBounds()
+widget.barWidth = QS; widget.barHeight = QS; widget.qrVersion = None
+d.add(widget); renderPDF.draw(d, c, (EX + EW - 28) * mm, (EY + 9.5) * mm)
+text(EX + EW - 16, EY + 5.6, "project docs", 6.2, False, "c")
+text(EX + EW - 16, EY + 2.6, "(GitHub)", 5.8, False, "c")
 
 # ---------------------------------------------------------------- scale bar + notes
 c.setLineWidth(0.8); c.setStrokeColor(colors.black)
