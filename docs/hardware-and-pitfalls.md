@@ -7,7 +7,7 @@
 | Controller | M5Stack **AtomS3R** | M5Stack **AtomS3** (plain) |
 | CAN interface | M5Stack **Mini CAN Unit** (TJA1051T/3) on the top Grove port | same |
 | DAC | DFRobot Gravity **GP8413** (2-channel, 15-bit, 0-10 V), I2C address **0x59** | none |
-| Loads | Lindab UltraLink **FTCU** damper controller(s), 0-10 V analogue input, **powered separately from 24 V AC** (not from this firmware's board or the CAN bus) | none |
+| Loads | Lindab UltraLink **FTCU** damper controller(s), 0-10 V analogue input, **powered from the 24 V transformer in the same box** (not from this firmware's board or the CAN bus) | none |
 
 The Mini CAN Unit takes **12 V from the Q's CAN connector on its HV pin** and supplies 5 V to the
 Atom over the Grove cable, so the whole assembly is bus-powered.
@@ -68,8 +68,9 @@ ST7735S variant (`display_atoms3_st7735_local.yml`), still untested.
 
 The mains inlet, fuse, 24 V transformer and the extra-low-voltage electronics are in **one** RS PRO 201-0193 box
 (an earlier plan had two). Layout, parts and the mains wire retainer are in the
-[DIN-rail doc](din-rail-mount.md#enclosure-mains-and-extra-low-voltage-in-one-box). Keep the mains and
-low-voltage wiring on opposite ends of the box, with at least 8 mm between them.
+[DIN-rail doc](din-rail-mount.md#enclosure-mains-and-extra-low-voltage-in-one-box). The transformer
+also feeds the FTCUs. Keep the mains and low-voltage wiring on opposite ends of the box, with at least 8 mm between
+them.
 
 ## Wiring
 
@@ -157,8 +158,8 @@ A USB power bank was observed to give a reboot loop and poor WiFi; use a proper 
 
 ## Not yet checked on site (UC1)
 
-- **What the dampers do when the DAC loses power while the FTCU stays powered.** The FTCUs run from their
-  own 24 V AC supply, independent of the ESP32. The DAC is powered from the CAN bus through the ESP32, so
+- **What the dampers do when the DAC loses power while the FTCU stays powered.** The FTCUs run from the box's
+  24 V transformer, independent of the ESP32. The DAC is powered from the CAN bus through the ESP32, so
   losing the CAN cable, the Q, or the ESP32 kills the DAC output while the FTCU is still live. If the FTCU's
   AIN then reads 0 V, the dampers close (the intended fail-safe). If AIN **floats** instead, they could drift
   or stay open. Test it: with the system running and the dampers open, unplug the ESP32 and watch them. If
@@ -181,8 +182,8 @@ A USB power bank was observed to give a reboot loop and poor WiFi; use a proper 
   4x070 = 2, the factory defaults) the FTCU forces the damper **fully closed** when the input is below
   register 4x511 (default read as 0.8 V); in the 0-10 V range this override does not exist. What happens to a
   truly floating input is **not documented**, which is why it is tested.
-- **Common reference.** (Open question since the combined box: if the FTCUs are fed from the box's 24 V transformer
-  and not their own supply, the reference may be that transformer's 24 V return; confirm.) The DAC's GND must be connected to the FTCU's signal ground (system neutral) so
+- **Common reference.** The FTCUs are fed from the box's 24 V transformer (owner, 2026-12-12), so the "system
+  neutral" the DAC GND must reach is that transformer's 24 V return. **The tie is not recorded as made yet.** The DAC's GND must be connected to the FTCU's signal ground (system neutral) so
   the 0-10 V is measured against the right reference; with 24 V AC supplies that share a neutral, confirm
   with a meter that the DAC GND and FTCU neutral are at the same potential before connecting the signal.
 - That the dampers physically move on the damper side (only the output voltages have been metered:

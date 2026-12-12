@@ -59,7 +59,7 @@ DAC is commanded to. A lit screen with a wrong or missing picture usually means 
 ## To check on site
 
 1. Dampers physically move (the bench had no dampers).
-2. What the FTCU does when the DAC loses power while the FTCU (24 V AC, separate supply) stays live - do the
+2. What the FTCU does when the DAC loses power while the FTCU (24 V AC from the box transformer) stays live - do the
    three-case test table in the pitfalls doc (record the results there); a pull-down resistor from AIN to GND is the fix if the dampers do not close.
 3. The Q is left in **Auto** after any manual test - in a manual mode its automatic free-cooling boost
    may not engage.

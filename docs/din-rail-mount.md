@@ -88,7 +88,7 @@ inside, 84 mm maximum assembly height). The retainer below screws onto one of th
   3.5 mm holes 36.0 mm apart on the centre line; the fuse door is at one of the 27 mm edges, so leave room to open
   it. Mark and drill with `c14_cutout_template.pdf` (print at 100 %, check the 100 mm scale bar) or print
   `c14_drill_guide.stl` and drill the four corners, then join the holes with a file.
-- The **fuse is in the live**. Wire colours: **brown = L, blue = N, green/yellow = earth** (to an earth terminal
+- The **fuse (1 A) is in the live**. Wire colours: **brown = L, blue = N, green/yellow = earth** (to an earth terminal
   block on the rail).
 - **Wago TopJob S** rail-mount terminals replaced the earlier screw-type rail blocks (owner's description; the
   exact part numbers are not recorded here).
@@ -110,13 +110,19 @@ Changing the dimensions: edit the constants at the top of `mains_wire_retainer.p
 `pip install manifold3d numpy`).
 
 **Extra-low-voltage side (secondary)**: the DIN plate above (DAC2, ToUnit Base + AtomS3R, Mini CAN Unit) and the
-24 V transformer output. The CAN cable and the 0-10 V signal leave the box through glands.
+24 V transformer output, which also powers the Lindab FTCU damper controllers.
+
+**Cable entries** (box as in the rotated photo, mains inlet on the left): the **CAN cable to the Q leaves through
+the grommet at the bottom left**; the **damper cables enter at the top right**, using both grommets there.
 
 **Open items (not yet confirmed - do not assume)**
 
-- Whether the Lindab FTCU damper controllers are fed from this transformer or from their own 24 V AC supply (the
-  hardware doc currently says "separate"). If they are fed from it, the DAC GND to FTCU system-neutral tie in the
-  hardware doc's common-reference check may become a wire to this transformer's 24 V return; confirm with a meter.
-- The fuse rating and how the CAN and 0-10 V cables leave the box are not recorded here yet.
+- **DAC GND to the FTCUs' 24 V return.** The FTCUs are powered from this transformer (owner, 2026-12-12), so the
+  DAC GND must be tied to the transformer's 24 V return (the FTCU system neutral). This wiring step is **not
+  recorded as done**. Before connecting, meter AC and DC between the DAC GND and that return. See the
+  common-reference item in the [hardware doc](hardware-and-pitfalls.md#not-yet-checked-on-site-uc1).
+- The tie also joins the CAN ground (shared through the Mini CAN, ESP32 and DAC) to the transformer's secondary
+  return. The transformer is Class II SELV, so this is not a mains risk, but meter between the CAN GND and the
+  24 V return before the first power-up.
 - This is a one-off build, not a certified assembly. The mains side should be checked by a competent person before
   it is energised in service.
