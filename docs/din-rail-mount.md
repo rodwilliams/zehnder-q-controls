@@ -122,22 +122,24 @@ FTCU's AIN (AI1) onto its own core.
 
 **Terminal schedule** (marker strip on the Wago TopJob S block; owner's description, 2026-12-12):
 
-| Terminal | Function | Goes to |
-|---|---|---|
-| 1 | Earth (green/yellow block) | mains earth from the inlet |
-| 2 | 24 V AC leg A | transformer output; to both FTCUs via the cable pair |
-| 3 | 24 V AC leg B | transformer output; to both FTCUs via the cable pair |
-| 4 | Signal ground | DAC GND; to both FTCUs' input ground via one core |
-| 5 | AI1, damper A | one FTCU's AI1 via its own core |
-| 6 | AI1, damper B | the other FTCU's AI1 via its own core |
+| Terminal | Function | Core in the cable to the remote box | At the FTCUs (Lindab premounted cable) |
+|---|---|---|---|
+| 1 | Earth (green/yellow block) | - | - |
+| 2 | 24 V AC from the transformer | orange | red (24 V, AC G) or white (GND, AC G0): **not recorded which** |
+| 3 | 24 V AC from the transformer | orange/white | the other of red / white |
+| 4 | Signal ground, from the DAC GND | green | grey (GND, system neutral) of both FTCUs |
+| 5 | AI1 | blue/white | pink (AIN) of one FTCU |
+| 6 | AI1 | brown/white | pink (AIN) of the other FTCU |
+
+The FTCUs' own 8-core cable (Lindab, 2021-02-16 technical data) is: **red = 24 V (AC G), white = GND (AC G0), yellow =
++B and brown = -A (Modbus RS485), grey = GND (system neutral), green = AO1, blue = AO2, pink = AIN**. Only red,
+white, grey and pink are used here; yellow, brown, green and blue (Modbus and the analogue outputs) are not
+connected. Which terminal (5 or 6) corresponds to which damper is not recorded.
 
 **Terminals 5 and 6 are linked by a jumper in this box**, so both dampers' AI1 inputs share the one DAC
 channel 0 output (the firmware drives channel 0 only; channel 1 stays at 0 V) and always get the same voltage.
 Splitting them later (to drive the dampers separately from channel 1) means removing the jumper and wiring
 channel 1 to one of them, and the firmware would also need to drive channel 1.
-
-Core colours in the cable are not recorded yet. Which terminal (5 or 6) corresponds to which damper is also not
-recorded yet.
 
 **Open items (not yet confirmed - do not assume)**
 
@@ -146,7 +148,9 @@ recorded yet.
   reference is probably made at the FTCU end by the signal cable's GND wire (grey) to the FTCU's system neutral.
   Not measured: meter AC and DC between the DAC GND and the transformer's 24 V return to confirm they sit at the
   same potential. See the common-reference item in the [hardware doc](hardware-and-pitfalls.md#not-yet-checked-on-site-uc1).
-- **Transformer load.** The TBD2 010 24 P2 is **10 VA (0.41 A at 24 V)**. Two FTCUs run from it, so add up their
-  rated supply consumption (Lindab data, not looked up here) and keep it under that, with margin.
+- **Transformer load.** The TBD2 010 24 P2 is **10 VA (0.41 A at 24 V)**. The owner's figure for the dampers is
+  2 VA each (4 VA, 40 %). Lindab's data gives each FTCU's power as **2 W (damper sizes 100-315 mm) or 3 W (400-630
+  mm)**, and says to size the supply for wiring at **3 VA (100-315 mm) or 5 VA (400-630 mm)**. For two dampers that is 6 VA
+  (60 %) for sizes up to 315 mm, but **10 VA (no margin) for two 400-630 mm dampers**. Record the damper sizes.
 - This is a one-off build, not a certified assembly. The mains side should be checked by a competent person before
   it is energised in service.
