@@ -128,13 +128,13 @@ FTCU's AIN (AI1) onto its own core.
 | 2 | 24 V AC from the transformer (live leg, G) | orange | red (24 V, AC G) |
 | 3 | 24 V AC from the transformer (return, G0) | orange/white | white (GND, AC G0) |
 | 4 | Signal ground, from the DAC GND | green | grey (GND, system neutral) of both FTCUs |
-| 5 | AI1 | blue/white | pink (AIN) of one FTCU |
-| 6 | AI1 | brown/white | pink (AIN) of the other FTCU |
+| 5 | AI1, **supply** damper | blue/white | pink (AIN) of the supply damper's FTCU |
+| 6 | AI1, **extract** damper | brown/white | pink (AIN) of the extract damper's FTCU |
 
 The FTCUs' own 8-core cable (Lindab, 2021-02-16 technical data) is: **red = 24 V (AC G), white = GND (AC G0), yellow =
 +B and brown = -A (Modbus RS485), grey = GND (system neutral), green = AO1, blue = AO2, pink = AIN**. Only red,
 white, grey and pink are used here; yellow, brown, green and blue (Modbus and the analogue outputs) are not
-connected. Which terminal (5 or 6) corresponds to which damper is not recorded.
+connected.
 
 **Terminals 5 and 6 are linked by a jumper in this box**, so both dampers' AI1 inputs share the one DAC
 channel 0 output (the firmware drives channel 0 only; channel 1 stays at 0 V) and always get the same voltage.
