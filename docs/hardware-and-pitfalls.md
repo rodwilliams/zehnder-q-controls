@@ -183,7 +183,9 @@ A USB power bank was observed to give a reboot loop and poor WiFi; use a proper 
   register 4x511 (default read as 0.8 V); in the 0-10 V range this override does not exist. What happens to a
   truly floating input is **not documented**, which is why it is tested.
 - **Common reference.** The FTCUs are fed from the box's 24 V transformer (owner, 2026-12-12), so the "system
-  neutral" the DAC GND must reach is that transformer's 24 V return. **The tie is not recorded as made yet.** The DAC's GND must be connected to the FTCU's signal ground (system neutral) so
+  neutral" the DAC GND must reach is that transformer's 24 V return. **No separate tie was made at the box, and the
+  dampers worked properly (owner, 2026-12-12)**, so the reference is probably made at the FTCU end through the signal
+  cable's GND wire; confirm with a meter. The DAC's GND must be connected to the FTCU's signal ground (system neutral) so
   the 0-10 V is measured against the right reference; with 24 V AC supplies that share a neutral, confirm
   with a meter that the DAC GND and FTCU neutral are at the same potential before connecting the signal.
 - That the dampers physically move on the damper side (only the output voltages have been metered:

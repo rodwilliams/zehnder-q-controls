@@ -113,16 +113,14 @@ Changing the dimensions: edit the constants at the top of `mains_wire_retainer.p
 24 V transformer output, which also powers the Lindab FTCU damper controllers.
 
 **Cable entries** (box as in the rotated photo, mains inlet on the left): the **CAN cable to the Q leaves through
-the grommet at the bottom left**; the **damper cables enter at the top right**, using both grommets there.
+the gland at the bottom left**; the **damper cables enter at the top right**, using both glands there.
 
 **Open items (not yet confirmed - do not assume)**
 
-- **DAC GND to the FTCUs' 24 V return.** The FTCUs are powered from this transformer (owner, 2026-12-12), so the
-  DAC GND must be tied to the transformer's 24 V return (the FTCU system neutral). This wiring step is **not
-  recorded as done**. Before connecting, meter AC and DC between the DAC GND and that return. See the
-  common-reference item in the [hardware doc](hardware-and-pitfalls.md#not-yet-checked-on-site-uc1).
-- The tie also joins the CAN ground (shared through the Mini CAN, ESP32 and DAC) to the transformer's secondary
-  return. The transformer is Class II SELV, so this is not a mains risk, but meter between the CAN GND and the
-  24 V return before the first power-up.
+- **DAC GND and the FTCUs' 24 V return.** The FTCUs are powered from this transformer (owner, 2026-12-12). There is
+  **no separate wire from the DAC GND to the transformer's 24 V return**, and the dampers still work, so the
+  reference is probably made at the FTCU end by the signal cable's GND wire (grey) to the FTCU's system neutral.
+  Not measured: meter AC and DC between the DAC GND and the transformer's 24 V return to confirm they sit at the
+  same potential. See the common-reference item in the [hardware doc](hardware-and-pitfalls.md#not-yet-checked-on-site-uc1).
 - This is a one-off build, not a certified assembly. The mains side should be checked by a competent person before
   it is energised in service.
