@@ -113,7 +113,7 @@ Changing the dimensions: edit the constants at the top of `mains_wire_retainer.p
 24 V transformer output, which also powers the Lindab FTCU damper controllers.
 
 **Cable entries** (box as in the rotated photo, mains inlet on the left): the **CAN cable to the Q leaves through
-the gland at the bottom left**; the **damper cables enter at the top right**, using both glands there.
+the gland at the bottom right**; the **damper cables enter at the top right**, using both glands there.
 
 **Open items (not yet confirmed - do not assume)**
 
