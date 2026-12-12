@@ -125,8 +125,8 @@ FTCU's AIN (AI1) onto its own core.
 | Terminal | Function | Core in the cable to the remote box | At the FTCUs (Lindab premounted cable) |
 |---|---|---|---|
 | 1 | Earth (green/yellow block) | - | - |
-| 2 | 24 V AC from the transformer | orange | red (24 V, AC G) or white (GND, AC G0): **not recorded which** |
-| 3 | 24 V AC from the transformer | orange/white | the other of red / white |
+| 2 | 24 V AC from the transformer (live leg, G) | orange | red (24 V, AC G) |
+| 3 | 24 V AC from the transformer (return, G0) | orange/white | white (GND, AC G0) |
 | 4 | Signal ground, from the DAC GND | green | grey (GND, system neutral) of both FTCUs |
 | 5 | AI1 | blue/white | pink (AIN) of one FTCU |
 | 6 | AI1 | brown/white | pink (AIN) of the other FTCU |
@@ -148,9 +148,7 @@ channel 1 to one of them, and the firmware would also need to drive channel 1.
   reference is probably made at the FTCU end by the signal cable's GND wire (grey) to the FTCU's system neutral.
   Not measured: meter AC and DC between the DAC GND and the transformer's 24 V return to confirm they sit at the
   same potential. See the common-reference item in the [hardware doc](hardware-and-pitfalls.md#not-yet-checked-on-site-uc1).
-- **Transformer load.** The TBD2 010 24 P2 is **10 VA (0.41 A at 24 V)**. The owner's figure for the dampers is
-  2 VA each (4 VA, 40 %). Lindab's data gives each FTCU's power as **2 W (damper sizes 100-315 mm) or 3 W (400-630
-  mm)**, and says to size the supply for wiring at **3 VA (100-315 mm) or 5 VA (400-630 mm)**. For two dampers that is 6 VA
-  (60 %) for sizes up to 315 mm, but **10 VA (no margin) for two 400-630 mm dampers**. Record the damper sizes.
+- **Transformer load:** fine. The dampers are 160 mm, so each FTCU needs 2 W / 3 VA for wiring (Lindab data), 6 VA
+  of the transformer's 10 VA (0.41 A at 24 V), which leaves margin.
 - This is a one-off build, not a certified assembly. The mains side should be checked by a competent person before
   it is energised in service.
