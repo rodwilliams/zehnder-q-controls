@@ -115,6 +115,25 @@ Changing the dimensions: edit the constants at the top of `mains_wire_retainer.p
 **Cable entries** (box as in the rotated photo, mains inlet on the left): the **CAN cable to the Q leaves through
 the gland at the bottom right**; the **damper cables enter at the top right**, using both glands there.
 
+**Damper wiring.** Each damper's FTCU is wired to a **remote box close to the dampers**. Two cables run from the
+remote box to this box (the two top-right glands); **only one is in use so far**, the other is a spare. In the
+remote box the two FTCUs' 24 V AC supplies are joined onto one pair, their input grounds onto one core, and each
+FTCU's AIN (AI1) onto its own core.
+
+**Terminal schedule** (marker strip on the Wago TopJob S block; owner's description, 2026-12-12):
+
+| Terminal | Function | Goes to |
+|---|---|---|
+| 1 | Earth (green/yellow block) | mains earth from the inlet |
+| 2 | 24 V AC leg A | transformer output; to both FTCUs via the cable pair |
+| 3 | 24 V AC leg B | transformer output; to both FTCUs via the cable pair |
+| 4 | Signal ground | DAC GND; to both FTCUs' input ground via one core |
+| 5 | AI1, damper A | one FTCU's AI1 via its own core |
+| 6 | AI1, damper B | the other FTCU's AI1 via its own core |
+
+Core colours in the cable are not recorded yet. Which terminal (5 or 6) corresponds to which damper is also not
+recorded yet.
+
 **Open items (not yet confirmed - do not assume)**
 
 - **DAC GND and the FTCUs' 24 V return.** The FTCUs are powered from this transformer (owner, 2026-12-12). There is
@@ -122,5 +141,12 @@ the gland at the bottom right**; the **damper cables enter at the top right**, u
   reference is probably made at the FTCU end by the signal cable's GND wire (grey) to the FTCU's system neutral.
   Not measured: meter AC and DC between the DAC GND and the transformer's 24 V return to confirm they sit at the
   same potential. See the common-reference item in the [hardware doc](hardware-and-pitfalls.md#not-yet-checked-on-site-uc1).
+- **Which DAC output feeds terminals 5 and 6.** The firmware drives **DAC channel 0 only**; channel 1 is held at
+  0 V. Only one DAC signal wire (plus ground) is visible in the earlier photo. If terminals 5 and 6 are not
+  linked on the rail, one damper's AI1 is connected to nothing (or to channel 1 at 0 V) and will not follow the
+  Q. Record how 5 and 6 are fed. If the two dampers should move together, both AI1 cores need the channel 0
+  output.
+- **Transformer load.** The TBD2 010 24 P2 is **10 VA (0.41 A at 24 V)**. Two FTCUs run from it, so add up their
+  rated supply consumption (Lindab data, not looked up here) and keep it under that, with margin.
 - This is a one-off build, not a certified assembly. The mains side should be checked by a competent person before
   it is energised in service.
