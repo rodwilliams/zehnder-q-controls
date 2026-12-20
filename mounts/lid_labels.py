@@ -2,11 +2,11 @@
 """Printable labels for the control box (A4, printed at 100 %, cut along the dashed lines).
 Needs:  pip install reportlab      Writes lid_labels.pdf next to this script.
 
-  A  terminal schedule (inside of the lid)
-  B  mains warning and fuse label (next to the inlet / on the lid)
-  C  cable gland tags (CAN to the Q, damper cables)
-  D  CAN cable colours (next to the Mini CAN Unit)
-  E  software (UC1 firmware, service WiFi, QR code to the project documentation)
+  A  terminal schedule (inside of the lid)                              top of the page
+  D  CAN cable colours (next to the Mini CAN Unit)                      second row, left
+  E  software (UC1 firmware, service WiFi, QR code to the project docs) second row, right
+  B  mains warning and fuse label (next to the inlet / on the lid)      bottom of the page, left
+  C  cable gland tags (CAN to the Q, damper cables)                     bottom of the page, right
 
 Terminal numbers, wire colours and gland positions are the owner's description of the box (see
 docs/din-rail-mount.md); change the tables below if the wiring changes.
@@ -132,7 +132,7 @@ text(AX + 3, AY + 3.2, "Transformer: 230 V AC in / 24 V AC 10 VA out.   Fuse 1 A
 text(AX + AW - 3, AY + 3.2, "Updated 2026-12-12", 6, False, "r")
 
 # ---------------------------------------------------------------- B: mains warning
-BX, BY, BW, BH = 15, 160, 78, 38
+BX, BY, BW, BH = 15, 40, 78, 38
 cutbox(BX, BY, BW, BH); border(BX, BY, BW, BH, 1.2)
 warning_triangle(BX + 14, BY + BH / 2 + 0.5, 18)
 text(BX + 28, BY + BH - 9, "WARNING", 12, True)
@@ -143,7 +143,7 @@ text(BX + 28, BY + BH - 30.5, "Mains and 24 V wiring share", 7)
 text(BX + 28, BY + BH - 34.5, "this box: keep them apart", 7)
 
 # ---------------------------------------------------------------- C: gland tags
-GX, GY = 100, 160
+GX, GY = 100, 40
 tags = [("CAN to Q", "Mini CAN Unit, 4 cores"), ("DAMPERS cable 1", "in use: terminals 2 - 6"), ("DAMPERS cable 2", "spare, not connected")]
 for k, (t1, t2) in enumerate(tags):
     gy = GY + (2 - k) * 13.2
@@ -151,7 +151,7 @@ for k, (t1, t2) in enumerate(tags):
     text(GX + 27, gy + 6.4, t1, 9, True, "c"); text(GX + 27, gy + 2.6, t2, 6.5, False, "c")
 
 # ---------------------------------------------------------------- D: CAN colours
-DX, DY, DW, DH = 15, 116, 78, 40
+DX, DY, DW, DH = 15, 158, 78, 40
 cutbox(DX, DY, DW, DH); border(DX, DY, DW, DH, 0.6)
 text(DX + DW / 2, DY + DH - 6.5, "CAN CABLE (to the Q)", 9, True, "c")
 text(DX + DW / 2, DY + DH - 10.5, "connect colour to colour; never power from USB", 6, False, "c")
@@ -161,14 +161,14 @@ for k, (col, fn) in enumerate([("red", "12 V (HV)"), ("black", "GND"), ("white",
     swatch(DX + 8, yy - 0.7, col, 9, 3.6); text(DX + 20, yy, col, 7.5, True); text(DX + 38, yy, fn, 7.5)
 
 # ---------------------------------------------------------------- E: software
-EX, EY, EW, EH = 100, 112, 95, 44
+EX, EY, EW, EH = 100, 154, 95, 44
 cutbox(EX, EY, EW, EH); border(EX, EY, EW, EH, 0.6)
 text(EX + 4, EY + EH - 6.5, "SOFTWARE  (UC1)", 9, True)
 for k, (t, b) in enumerate([("Fan level 3 = 10 V to both dampers;", False), ("any other level, or no CAN for 30 s = 0 V.", False),
                             ("Leave the Q in Auto after any manual test.", True), ("Service WiFi: hold the screen button 2.5 s", False),
                             ("(on for 15 min).", False)]):
     text(EX + 4, EY + EH - 12 - k * 3.9, t, 6.8, b)
-text(EX + 4, EY + 9.5, "Firmware: zehnder-q-dampers   v ____________", 7.2, True)
+text(EX + 4, EY + 9.5, "Firmware: zehnder-q-dampers   v2026.11.29", 7.2, True)
 text(EX + 4, EY + 4.2, "Flashed: ____ / ____ / ________   by ________", 7.2)
 QS = 24 * mm
 d = Drawing(QS, QS); widget = qr.QrCodeWidget(DOCS_URL); b = widget.getBounds()
@@ -179,9 +179,9 @@ text(EX + EW - 16, EY + 2.6, "(GitHub)", 5.8, False, "c")
 
 # ---------------------------------------------------------------- scale bar + notes
 c.setLineWidth(0.8); c.setStrokeColor(colors.black)
-c.line(15 * mm, 104 * mm, 65 * mm, 104 * mm); c.line(15 * mm, 102.8 * mm, 15 * mm, 105.2 * mm); c.line(65 * mm, 102.8 * mm, 65 * mm, 105.2 * mm)
-text(68, 103.5, "= 50 mm: measure it. Print at 100 %, not 'fit to page'.", 6.5)
-text(15, 97, "Cut along the dashed lines. Print on self-adhesive label paper, or laminate before cutting.", 6.5)
-text(15, 93.5, "Wire colours are as built (docs/din-rail-mount.md); regenerate with mounts/lid_labels.py after any change.", 6.5)
+c.line(15 * mm, 30 * mm, 65 * mm, 30 * mm); c.line(15 * mm, 28.8 * mm, 15 * mm, 31.2 * mm); c.line(65 * mm, 28.8 * mm, 65 * mm, 31.2 * mm)
+text(68, 29.5, "= 50 mm: measure it. Print at 100 %, not 'fit to page'.", 6.5)
+text(15, 22, "Cut along the dashed lines. Print on self-adhesive label paper, or laminate before cutting.", 6.5)
+text(15, 18.5, "Wire colours are as built (docs/din-rail-mount.md); regenerate with mounts/lid_labels.py after any change.", 6.5)
 c.showPage(); c.save()
 print("wrote", OUT)
