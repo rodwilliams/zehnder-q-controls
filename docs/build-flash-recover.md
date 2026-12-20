@@ -107,7 +107,7 @@ The IP address is on the board's screen; the node name is `zehnder-q-humidity-<m
 
 ## WiFi policy ("join at boot, otherwise off")
 
-Both projects are meant to run **without being on the site network** (nothing is reachable at the site
+The control projects (UC1, UC2, UC3) are meant to run **without being on the site network** (nothing is reachable at the site
 while the unit does its job). The damper/humidity logic never needs WiFi, so WiFi is only on while it has a
 network to talk to:
 
